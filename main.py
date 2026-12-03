@@ -3,6 +3,7 @@
 Angle: occupational irony. The vampire is not at the beach or a wedding;
 rent is due and his job is selling solar panels door to door at noon,
 so sunscreen is what lets him finish the pitch instead of becoming it.
+Fixer revision: gate and readback stay explicit below.
 """
 
 from pathlib import Path
@@ -29,7 +30,9 @@ def main() -> None:
     validate(PITCH)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(PITCH, encoding="utf-8")
+    out.write_bytes(PITCH.encode("utf-8"))
+    if out.read_bytes() != PITCH.encode("utf-8"):
+        raise ValueError("entry.txt bytes differ from the pitch")
     print(f"wrote {out} ({len(PITCH)} chars)")
 
 
